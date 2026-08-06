@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do u luv me? 💖</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ffd6e7,#ffe9f7,#f6d4ff);
+overflow:hidden;
+}
+
+.container{
+text-align:center;
+padding:20px;
+}
+
+h1{
+font-size:48px;
+color:#ff1493;
+margin-bottom:10px;
+}
+
+.from{
+font-size:20px;
+color:#8b008b;
+margin-bottom:35px;
+}
+
+.buttons{
+position:relative;
+width:320px;
+height:220px;
+margin:auto;
+}
+
+button{
+padding:15px 35px;
+font-size:22px;
+border:none;
+border-radius:50px;
+cursor:pointer;
+transition:.2s;
+}
+
+#yes{
+background:#ff1493;
+color:white;
+position:absolute;
+left:50%;
+bottom:20px;
+transform:translateX(-50%);
+box-shadow:0 8px 20px rgba(255,20,147,.4);
+}
+
+#yes:hover{
+transform:translateX(-50%) scale(1.08);
+}
+
+#no{
+background:white;
+color:#ff1493;
+position:absolute;
+top:20px;
+left:110px;
+box-shadow:0 8px 20px rgba(0,0,0,.15);
+}
+
+.heart{
+position:absolute;
+font-size:24px;
+animation:float linear infinite;
+opacity:.7;
+}
+
+@keyframes float{
+0%{
+transform:translateY(110vh);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-120vh);
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Do u luv me? 💖</h1>
+
+<div class="from">
+From Nuhash ❤️
+</div>
+
+<div class="buttons">
+<button id="no">No 😅</button>
+<button id="yes">Yes 🥰</button>
+</div>
+
+</div>
+
+<script>
+
+const noBtn=document.getElementById("no");
+const area=document.querySelector(".buttons");
+
+function moveNo(){
+
+const maxX=area.clientWidth-noBtn.offsetWidth;
+const maxY=area.clientHeight-noBtn.offsetHeight;
+
+const x=Math.random()*maxX;
+const y=Math.random()*maxY;
+
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+}
+
+noBtn.addEventListener("mouseenter",moveNo);
+noBtn.addEventListener("touchstart",function(e){
+e.preventDefault();
+moveNo();
+});
+noBtn.addEventListener("click",function(e){
+e.preventDefault();
+moveNo();
+});
+
+document.getElementById("yes").onclick=function(){
+
+document.body.innerHTML=`
+<div style="height:100vh;display:flex;justify-content:center;align-items:center;background:linear-gradient(135deg,#ffd6e7,#ffe9f7,#f6d4ff);text-align:center;font-family:Arial;">
+<div>
+<h1 style="font-size:60px;color:#ff1493;">YAYYYY!! 💖</h1>
+<h2 style="margin-top:15px;color:#8b008b;">I knew it! 🥹❤️</h2>
+<p style="margin-top:15px;font-size:24px;color:#444;">Now you're officially my favorite person. 🌸</p>
+</div>
+</div>
+`;
+
+for(let i=0;i<80;i++){
+
+let heart=document.createElement("div");
+heart.innerHTML=["💖","💕","💗","💘","💞"][Math.floor(Math.random()*5)];
+heart.className="heart";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(3+Math.random()*4)+"s";
+heart.style.fontSize=(20+Math.random()*25)+"px";
+
+document.body.appendChild(heart);
+
+}
+
+};
+
+for(let i=0;i<30;i++){
+
+let heart=document.createElement("div");
+
+heart.innerHTML=["💖","💕","💗","💘","💞"][Math.floor(Math.random()*5)];
+
+heart.className="heart";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.animationDuration=(5+Math.random()*6)+"s";
+
+heart.style.fontSize=(18+Math.random()*18)+"px";
+
+document.body.appendChild(heart);
+
+}
+
+</script>
+
+</body>
+</html>
